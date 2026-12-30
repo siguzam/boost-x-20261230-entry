@@ -4,25 +4,25 @@
 
 # Boost X Daily Entry
 
-This entry contains four quote posts boosting make.fun on X. Each quote post carries its own play code, and each quoted make.fun target was liked.
+This entry contains four public quote posts on X that boost make.fun. Each quote has its own play code, and each quoted make.fun target was liked.
 
 ## Quote posts and play codes
 
 1. [Quote post](https://x.com/S1guzam/status/2138392160387170692) — `makefun-lanyard-lily-grove`
-2. [Quote post](https://x.com/S1guzam/status/2138392362984562828) — `makefun-quiet-tapestry-lagoon`
-3. [Quote post](https://x.com/S1guzam/status/2138392532237373787) — `makefun-verdant-vessel-sunset`
+2. [Quote post](https://x.com/S1guzam/status/2138393900205392216) — `makefun-plaza-yogurt-shamrock`
+3. [Quote post](https://x.com/S1guzam/status/2138394084612136984) — `makefun-windmill-linnet-rain`
 4. [Quote post](https://x.com/S1guzam/status/2138392750857101804) — `makefun-nebula-chain-satchel`
 
 ## Run
 
-Run the validator with Node.js 22:
+With Node 22, run:
 
 ```sh
 node main.ts
 ```
 
-By default, the validator reads `POSTS.json` from `/bot` and writes the verified file into `/output`. Set `MAKEFUN_BOT_DIR` and `MAKEFUN_OUTPUT_DIR` to use different directories.
+The validator reads `POSTS.json` from `MAKEFUN_BOT_DIR` or `/bot`. It writes the verified JSON to `MAKEFUN_OUTPUT_DIR` or `/output`, creating that directory when needed.
 
-## Validation
+## Checks
 
-The validator requires exactly four string URLs in the `posts` array. Every URL must use the expected X account and status URL format, all quote post IDs must be distinct, and each position must match the expected quote post for its play code and liked target. It preserves the supplied list order in the verified output, writes formatted JSON with a final newline, and reports the round slug and number of validated posts.
+The validator requires exactly four string URLs in the precise S1guzam X status format, rejects repeated quote IDs, and checks every list position against the expected quote ID for this round. List order identifies each scoring slot, while the embedded expected table also records the paired target ID and play code. On success it writes a pretty-printed copy with a final newline and prints the round slug with the verified count.
